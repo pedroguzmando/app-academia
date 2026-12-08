@@ -1,0 +1,28 @@
+{
+  "name": "app-pedroguzman-do",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Guzmán Academy · app.pedroguzman.do (Millstone Core): panel del equipo, app del estudiante y portal del profesor",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "next dev -p 9000",
+    "build": "next build",
+    "start": "next start -p 9000",
+    "typecheck": "tsc --noEmit",
+    "db:check": "node scripts/check-sql.mjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.119.2",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.17",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "5.9.3"
+  }
+}

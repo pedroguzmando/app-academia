@@ -1,0 +1,43 @@
+# app.pedroguzman.do · Guzmán Academy (Millstone Core)
+
+Dashboard de la plataforma: panel del equipo de Pedro, app del estudiante y portal del profesor.
+Next.js 16 + Supabase. Aquí vive la base de datos (carpeta `supabase/`); el sitio
+(`pedroguzman.do`) usa el mismo proyecto de Supabase.
+
+| Proyecto | Carpeta | Dominio |
+|---|---|---|
+| Dashboard (este) | `app.pedroguzman.do` | app.pedroguzman.do |
+| Sitio | `pedroguzman.do` | demo.pedroguzman.do, luego pedroguzman.do |
+| Demo de la propuesta | `pedroguzman.do\public\demo` (dentro del sitio) | demo.pedroguzman.do/demo |
+
+## Arrancar en tu computadora
+```bash
+pnpm install
+cp .env.example .env.local   # llena las variables de Supabase
+pnpm dev                     # http://localhost:9000
+```
+
+## Qué hay
+- **Panel (equipo)**: Resumen del día, Agenda, Leads, Comprobantes, Programas y cohortes, Estudiantes, Contabilidad, Comunicados, Marketing (Enlaces + Instagram), Usuarios y roles. Cada rol ve lo suyo; Dirección ve todo.
+- **Ver como (solo Dirección)**: menú lateral › *Ver como…*. Puedes ver la plataforma como un rol del equipo (Ventas, Contabilidad, Coordinación académica, Soporte), como un estudiante concreto o como un profesor. Aparece una franja amarilla arriba y es **solo lectura**: cualquier cambio se bloquea hasta que tocas «Volver a mi vista».
+- **Estudiante**: registro, inscripción, comprobante de pago (sube directo a Storage privado), lecciones con avance, clases, comunicados y certificados.
+- **Profesor**: sus cohortes, estudiantes y próximas clases.
+
+## Conectar Supabase (una sola vez)
+1. Crea el proyecto en supabase.com.
+2. SQL Editor, en este orden: `supabase/migrations/0001_esquema.sql`, `0002_seguridad.sql`, `supabase/seed.sql`.
+3. Authentication › URL Configuration: Site URL `https://app.pedroguzman.do`; Redirect URLs `https://app.pedroguzman.do/auth/callback` y `http://localhost:9000/auth/callback`.
+4. Copia la URL y la *publishable key* a `.env.local` (y a Vercel). Pon las mismas dos en el proyecto del sitio.
+5. Regístrate en `/registro` y hazte Dirección:
+   ```sql
+   update public.perfiles set rol = 'direccion' where email = 'TU-CORREO';
+   ```
+
+## Vercel
+Proyecto nuevo desde este repositorio, framework Next.js, dominio `app.pedroguzman.do`, variables de `.env.example`.
+
+## Comprobar la base de datos
+`pnpm db:check` corre las migraciones en un Postgres local (PGlite) y prueba los permisos.
+
+## Pendiente
+Datos bancarios y pasarela de tarjeta, correos automáticos, videos de las lecciones, publicación automática en Instagram (Meta), versión en inglés, Graphify.
