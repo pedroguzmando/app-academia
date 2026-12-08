@@ -1,0 +1,43 @@
+{{ $en := false }}{{ if .Data.idioma }}{{ if eq .Data.idioma "en" }}{{ $en = true }}{{ end }}{{ end }}<!DOCTYPE html>
+<html lang="{{ if $en }}en{{ else }}es{{ end }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ if $en }}Your verification code{{ else }}Tu código de verificación{{ end }}</title></head>
+<body style="margin:0;padding:0;background:#F1F4F8;font-family:Arial,Helvetica,sans-serif;color:#1F2A37">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1F4F8;padding:28px 12px">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:12px;overflow:hidden">
+<tr><td style="background:#001A35;padding:22px 28px">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="padding-right:12px"><img src="https://app.pedroguzman.do/img/logo_icon.png" width="40" height="40" alt="" style="display:block"></td>
+<td style="color:#ffffff;font-family:Georgia,serif;font-size:21px;font-weight:bold">Guzmán Academy</td>
+</tr></table>
+</td></tr>
+{{ if $en }}
+<tr><td style="padding:32px 28px 8px">
+<h1 style="margin:0 0 14px;font-family:Georgia,serif;font-size:24px;line-height:1.25;color:#001A35">Your verification code</h1>
+<p style="margin:0 0 12px;font-size:15px;line-height:1.6">Hello{{ if .Data.nombre }} {{ .Data.nombre }}{{ end }},</p>
+<p style="margin:0 0 12px;font-size:15px;line-height:1.6">To confirm it is you before an important change to your Guzmán Academy account, enter this code:</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0"><tr><td style="background:#E3F4EB;border:1px solid #BFE3CF;border-radius:8px;padding:16px 28px;font-family:'Courier New',monospace;font-size:30px;font-weight:bold;letter-spacing:.3em;color:#001A35">{{ .Token }}</td></tr></table>
+<p style="margin:0 0 8px;font-size:13px;line-height:1.5;color:#5B6676">The code expires in a few minutes.</p>
+<p style="margin:0 0 26px;font-size:13px;line-height:1.5;color:#5B6676">If you were not making any change, ignore this email and consider changing your password.</p>
+</td></tr>
+<tr><td style="background:#F7F9FB;padding:18px 28px;font-size:12px;line-height:1.5;color:#7A8594;border-top:1px solid #E5EAF0">
+Guzmán Academy · Pedro Guzmán, Sales Coach<br>Santo Domingo, Dominican Republic · <a href="https://pedroguzman.do" style="color:#7A8594">pedroguzman.do</a>
+</td></tr>
+{{ else }}
+<tr><td style="padding:32px 28px 8px">
+<h1 style="margin:0 0 14px;font-family:Georgia,serif;font-size:24px;line-height:1.25;color:#001A35">Tu código de verificación</h1>
+<p style="margin:0 0 12px;font-size:15px;line-height:1.6">Hola{{ if .Data.nombre }} {{ .Data.nombre }}{{ end }},</p>
+<p style="margin:0 0 12px;font-size:15px;line-height:1.6">Para confirmar que eres tú antes de un cambio importante en tu cuenta de Guzmán Academy, escribe este código:</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0"><tr><td style="background:#E3F4EB;border:1px solid #BFE3CF;border-radius:8px;padding:16px 28px;font-family:'Courier New',monospace;font-size:30px;font-weight:bold;letter-spacing:.3em;color:#001A35">{{ .Token }}</td></tr></table>
+<p style="margin:0 0 8px;font-size:13px;line-height:1.5;color:#5B6676">El código vence en pocos minutos.</p>
+<p style="margin:0 0 26px;font-size:13px;line-height:1.5;color:#5B6676">Si no estabas haciendo ningún cambio, ignora este correo y considera cambiar tu contraseña.</p>
+</td></tr>
+<tr><td style="background:#F7F9FB;padding:18px 28px;font-size:12px;line-height:1.5;color:#7A8594;border-top:1px solid #E5EAF0">
+Guzmán Academy · Pedro Guzmán, Coach de Ventas<br>Santo Domingo, República Dominicana · <a href="https://pedroguzman.do" style="color:#7A8594">pedroguzman.do</a>
+</td></tr>
+{{ end }}
+</table>
+</td></tr>
+</table>
+</body>
+</html>

@@ -16,6 +16,7 @@ Supabase › Authentication › Emails › Templates. En cada plantilla:
 | Reset password | `recuperar-contrasena.asunto.txt` | `recuperar-contrasena.html` |
 | Change email address | `cambiar-correo.asunto.txt` | `cambiar-correo.html` |
 | Invite user | `invitacion.asunto.txt` | `invitacion.html` |
+| Reauthentication | `reautenticacion.asunto.txt` | `reautenticacion.html` |
 
 Las plantillas se probaron con el mismo motor de plantillas de Go que usa Supabase: sin idioma, con `es` y con `en`.
 Si algún día el asunto llegara con las llaves `{{ }}` a la vista, usa un asunto fijo en los dos idiomas,
@@ -26,6 +27,6 @@ El logo se carga desde `https://app.pedroguzman.do/img/logo_icon.png`.
 ## Enviar desde un correo de pedroguzman.do (SMTP propio)
 El correo que trae Supabase solo sirve para pruebas: manda muy pocos por hora y solo a los miembros del proyecto.
 Para producción: Authentication › Emails › SMTP Settings con un proveedor (por ejemplo Resend).
-- Remitente: `academia@pedroguzman.do`, nombre `Guzmán Academy`.
+- Remitente: `no-reply@pedroguzman.do`, nombre `Guzmán Academy`.
 - En el proveedor se verifica el dominio pedroguzman.do agregando los registros DNS que te da (DKIM y SPF).
   No tocan el correo que ya usa el dominio.
