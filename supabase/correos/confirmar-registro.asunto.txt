@@ -1,0 +1,1 @@
+{{ $en := false }}{{ if .Data.idioma }}{{ if eq .Data.idioma "en" }}{{ $en = true }}{{ end }}{{ end }}{{ if $en }}Confirm your Guzmán Academy account{{ else }}Confirma tu cuenta en Guzmán Academy{{ end }}

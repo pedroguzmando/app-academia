@@ -1,0 +1,49 @@
+{{ $en := false }}{{ if .Data.idioma }}{{ if eq .Data.idioma "en" }}{{ $en = true }}{{ end }}{{ end }}<!DOCTYPE html>
+<html lang="{{ if $en }}en{{ else }}es{{ end }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ if $en }}Confirm your account{{ else }}Confirma tu cuenta{{ end }}</title></head>
+<body style="margin:0;padding:0;background:#F1F4F8;font-family:Arial,Helvetica,sans-serif;color:#1F2A37">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1F4F8;padding:28px 12px">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:12px;overflow:hidden">
+<tr><td style="background:#001A35;padding:22px 28px">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td style="padding-right:12px"><img src="https://app.pedroguzman.do/img/logo_icon.png" width="40" height="40" alt="" style="display:block"></td>
+<td style="color:#ffffff;font-family:Georgia,serif;font-size:21px;font-weight:bold">Guzmán Academy</td>
+</tr></table>
+</td></tr>
+{{ if $en }}
+<tr><td style="padding:32px 28px 8px">
+<h1 style="margin:0 0 14px;font-family:Georgia,serif;font-size:24px;line-height:1.25;color:#001A35">Confirm your account</h1>
+<p style="margin:0 0 12px;font-size:15px;line-height:1.6">Hello{{ if .Data.nombre }} {{ .Data.nombre }}{{ end }},</p>
+<p style="margin:0 0 12px;font-size:15px;line-height:1.6">Thanks for creating your Guzmán Academy account. Confirm your email to access your programs, your classes and your progress.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:26px 0"><tr><td style="background:#1F9160;border-radius:4px">
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:15px 26px;color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;letter-spacing:.06em;text-transform:uppercase">Confirm my account</a>
+</td></tr></table>
+<p style="margin:0 0 8px;font-size:13px;line-height:1.5;color:#5B6676">If the button does not open, copy and paste this link into your browser:</p>
+<p style="margin:0 0 22px;font-size:12px;line-height:1.5;word-break:break-all"><a href="{{ .ConfirmationURL }}" style="color:#1F9160">{{ .ConfirmationURL }}</a></p>
+<p style="margin:0 0 26px;font-size:13px;line-height:1.5;color:#5B6676">If you did not create this account, just ignore this email.</p>
+</td></tr>
+<tr><td style="background:#F7F9FB;padding:18px 28px;font-size:12px;line-height:1.5;color:#7A8594;border-top:1px solid #E5EAF0">
+Guzmán Academy · Pedro Guzmán, Sales Coach<br>Santo Domingo, Dominican Republic · <a href="https://pedroguzman.do" style="color:#7A8594">pedroguzman.do</a>
+</td></tr>
+{{ else }}
+<tr><td style="padding:32px 28px 8px">
+<h1 style="margin:0 0 14px;font-family:Georgia,serif;font-size:24px;line-height:1.25;color:#001A35">Confirma tu cuenta</h1>
+<p style="margin:0 0 12px;font-size:15px;line-height:1.6">Hola{{ if .Data.nombre }} {{ .Data.nombre }}{{ end }},</p>
+<p style="margin:0 0 12px;font-size:15px;line-height:1.6">Gracias por crear tu cuenta en Guzmán Academy. Confirma tu correo para entrar a tus programas, tus clases y tu progreso.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:26px 0"><tr><td style="background:#1F9160;border-radius:4px">
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:15px 26px;color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;letter-spacing:.06em;text-transform:uppercase">Confirmar mi cuenta</a>
+</td></tr></table>
+<p style="margin:0 0 8px;font-size:13px;line-height:1.5;color:#5B6676">Si el botón no abre, copia y pega este enlace en tu navegador:</p>
+<p style="margin:0 0 22px;font-size:12px;line-height:1.5;word-break:break-all"><a href="{{ .ConfirmationURL }}" style="color:#1F9160">{{ .ConfirmationURL }}</a></p>
+<p style="margin:0 0 26px;font-size:13px;line-height:1.5;color:#5B6676">Si no creaste esta cuenta, ignora este correo y no pasará nada.</p>
+</td></tr>
+<tr><td style="background:#F7F9FB;padding:18px 28px;font-size:12px;line-height:1.5;color:#7A8594;border-top:1px solid #E5EAF0">
+Guzmán Academy · Pedro Guzmán, Coach de Ventas<br>Santo Domingo, República Dominicana · <a href="https://pedroguzman.do" style="color:#7A8594">pedroguzman.do</a>
+</td></tr>
+{{ end }}
+</table>
+</td></tr>
+</table>
+</body>
+</html>

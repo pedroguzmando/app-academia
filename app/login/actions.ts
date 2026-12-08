@@ -1,6 +1,6 @@
 'use server'
 import { redirect } from 'next/navigation'
-import { headers } from 'next/headers'
+import { headers, cookies } from 'next/headers'
 import { supabaseServer } from '@/lib/supabase/server'
 
 export type EstadoAuth = { error?: string; ok?: string }
@@ -15,6 +15,20 @@ async function origen() {
   const host = h.get('x-forwarded-host') || h.get('host') || 'app.pedroguzman.do'
   const proto = h.get('x-forwarded-proto') || (host.includes('localhost') ? 'http' : 'https')
   return `${proto}://${host}`
+}
+
+/**
+ * Idioma de la persona para sus correos (se guarda en su cuenta como idioma: 'es' | 'en').
+ * Orden: campo idioma del formulario, cookie pg_idioma (la pondrá el selector de idioma del sitio),
+ * y si no, el idioma del navegador. Todo lo que no sea inglés queda en español.
+ */
+async function idiomaPreferido(fd: FormData): Promise<'es' | 'en'> {
+  const campo = String(fd.get('idioma') || '')
+  if (campo === 'en' || campo === 'es') return campo
+  const c = (await cookies()).get('pg_idioma')?.value
+  if (c === 'en' || c === 'es') return c
+  const al = ((await headers()).get('accept-language') || '').trim().toLowerCase()
+  return al.startsWith('en') ? 'en' : 'es'
 }
 
 export async function entrar(_p: EstadoAuth, fd: FormData): Promise<EstadoAuth> {
@@ -51,9 +65,32 @@ export async function registrarse(_p: EstadoAuth, fd: FormData): Promise<EstadoA
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { data: { nombre, telefono }, emailRedirectTo: `${await origen()}/auth/callback` },
+    options: { data: { nombre, telefono, idioma: await idiomaPreferido(fd) }, emailRedirectTo: `${await origen()}/auth/callback` },
   })
   if (error) return { error: error.message.includes('registered') ? 'Ese correo ya tiene cuenta. Entra con tu contraseña.' : 'No pudimos crear tu cuenta. Inténtalo de nuevo.' }
   if (data.session) redirect('/')
   return { ok: 'Cuenta creada. Te enviamos un correo para confirmarla.' }
+}
+
+export async function recuperarClave(_p: EstadoAuth, fd: FormData): Promise<EstadoAuth> {
+  const email = String(fd.get('email') || '').trim().toLowerCase()
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: 'Escribe un correo válido.' }
+  const supabase = await supabaseServer()
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${await origen()}/auth/callback?next=${encodeURIComponent('/nueva-clave')}`,
+  })
+  // Mismo mensaje exista o no la cuenta, para no revelar qué correos están registrados.
+  if (error && !/not found|no user/i.test(error.message)) return { error: 'No pudimos enviar el correo. Inténtalo en unos minutos.' }
+  return { ok: 'Si ese correo tiene cuenta, te llegó un enlace para crear una contraseña nueva.' }
+}
+
+export async function nuevaClave(_p: EstadoAuth, fd: FormData): Promise<EstadoAuth> {
+  const password = String(fd.get('password') || '')
+  const repetir = String(fd.get('repetir') || '')
+  if (password.length < 8) return { error: 'La contraseña debe tener al menos 8 caracteres.' }
+  if (password !== repetir) return { error: 'Las dos contraseñas no coinciden.' }
+  const supabase = await supabaseServer()
+  const { error } = await supabase.auth.updateUser({ password })
+  if (error) return { error: /session|jwt|auth/i.test(error.message) ? 'El enlace venció. Pide uno nuevo.' : 'No pudimos guardar la contraseña. Prueba con otra.' }
+  redirect('/')
 }

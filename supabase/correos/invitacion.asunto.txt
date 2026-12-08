@@ -1,0 +1,1 @@
+{{ $en := false }}{{ if .Data.idioma }}{{ if eq .Data.idioma "en" }}{{ $en = true }}{{ end }}{{ end }}{{ if $en }}You are invited to Guzmán Academy{{ else }}Te invitamos a Guzmán Academy{{ end }}

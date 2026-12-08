@@ -1,7 +1,7 @@
 'use client'
 import { useActionState, useState } from 'react'
 import Link from 'next/link'
-import { entrar, enlaceMagico, registrarse, type EstadoAuth } from './actions'
+import { entrar, enlaceMagico, registrarse, recuperarClave, nuevaClave, type EstadoAuth } from './actions'
 
 export function LoginForm({ next }: { next: string }) {
   const [modo, setModo] = useState<'clave' | 'enlace'>('clave')
@@ -28,6 +28,7 @@ export function LoginForm({ next }: { next: string }) {
           {modo === 'clave' ? (p1 ? 'Entrando…' : 'Entrar') : (p2 ? 'Enviando…' : 'Enviarme el enlace')}
         </button>
       </form>
+      {modo === 'clave' ? <p style={{ marginTop: 14, fontSize: 14 }}><Link className="lnk" href="/recuperar">¿Olvidaste tu contraseña?</Link></p> : null}
       <p style={{ marginTop: 18, fontSize: 14 }}>¿Primera vez? <Link className="lnk" href="/registro">Crea tu cuenta de estudiante</Link></p>
     </>
   )
@@ -45,6 +46,31 @@ export function RegistroForm() {
       {st.error ? <p className="alert bad" role="alert">{st.error}</p> : null}
       <button className="btn btn-green btn-block" style={{ marginTop: 18 }} disabled={pend}>{pend ? 'Creando…' : 'Crear mi cuenta'}</button>
       <p style={{ marginTop: 18, fontSize: 14 }}>¿Ya tienes cuenta? <Link className="lnk" href="/login">Entra aquí</Link></p>
+    </form>
+  )
+}
+
+export function RecuperarForm() {
+  const [st, accion, pend] = useActionState<EstadoAuth, FormData>(recuperarClave, {})
+  if (st.ok) return <><p className="alert ok" role="status">{st.ok}</p><p style={{ marginTop: 18, fontSize: 14 }}><Link className="lnk" href="/login">Volver a entrar</Link></p></>
+  return (
+    <form action={accion}>
+      <div className="fld"><label htmlFor="email">Correo electrónico</label><input id="email" name="email" type="email" autoComplete="email" required /></div>
+      {st.error ? <p className="alert bad" role="alert">{st.error}</p> : null}
+      <button className="btn btn-green btn-block" style={{ marginTop: 18 }} disabled={pend}>{pend ? 'Enviando…' : 'Enviarme el enlace'}</button>
+      <p style={{ marginTop: 18, fontSize: 14 }}><Link className="lnk" href="/login">Volver a entrar</Link></p>
+    </form>
+  )
+}
+
+export function NuevaClaveForm() {
+  const [st, accion, pend] = useActionState<EstadoAuth, FormData>(nuevaClave, {})
+  return (
+    <form action={accion}>
+      <div className="fld"><label htmlFor="password">Contraseña nueva</label><input id="password" name="password" type="password" autoComplete="new-password" minLength={8} required /><small>Mínimo 8 caracteres.</small></div>
+      <div className="fld"><label htmlFor="repetir">Repítela</label><input id="repetir" name="repetir" type="password" autoComplete="new-password" minLength={8} required /></div>
+      {st.error ? <p className="alert bad" role="alert">{st.error}</p> : null}
+      <button className="btn btn-green btn-block" style={{ marginTop: 18 }} disabled={pend}>{pend ? 'Guardando…' : 'Guardar y entrar'}</button>
     </form>
   )
 }
