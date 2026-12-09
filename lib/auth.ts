@@ -74,32 +74,35 @@ export const COOKIE_VISTA = 'pg_ver_como'
  * «Ver como»: Dirección puede ver la plataforma con los ojos de un rol del equipo
  * (rol:ventas) o de una persona concreta (persona:<id>), en solo lectura.
  */
-export type Vista = { tipo: 'rol'; rol: Rol } | { tipo: 'persona'; id: string }
+export type Vista = { tipo: 'rol'; rol: Rol } | { tipo: 'persona'; id: string } | { tipo: 'yo' }
 
 export const vistaActiva = cache(async (): Promise<Vista | null> => {
   const real = await miPerfilReal()
   if (!real || real.rol !== 'direccion') return null
   const v = (await cookies()).get(COOKIE_VISTA)?.value || ''
+  // Modo estudiante: Dirección usa su propia cuenta como estudiante (aquí sí se guardan cambios).
+  if (v === 'yo:estudiante') return { tipo: 'yo' }
   const [tipo, valor] = v.split(':')
   if (tipo === 'rol' && valor && valor in ROLES && valor !== 'direccion') return { tipo: 'rol', rol: valor as Rol }
   if (tipo === 'persona' && /^[0-9a-f-]{36}$/i.test(valor || '')) return { tipo: 'persona', id: valor! }
   return null
 })
 
-export type PerfilEfectivo = Perfil & { real: Perfil; viendoComo: boolean }
+export type PerfilEfectivo = Perfil & { real: Perfil; viendoComo: boolean; modoEstudiante: boolean }
 
 /** Perfil con el que se pinta la plataforma: el real, o el de «Ver como». */
 export const miPerfil = cache(async (): Promise<PerfilEfectivo | null> => {
   const real = await miPerfilReal()
   if (!real) return null
   const v = await vistaActiva()
-  if (v?.tipo === 'rol') return { ...real, rol: v.rol, real, viendoComo: true }
+  if (v?.tipo === 'yo') return { ...real, rol: 'estudiante', real, viendoComo: true, modoEstudiante: true }
+  if (v?.tipo === 'rol') return { ...real, rol: v.rol, real, viendoComo: true, modoEstudiante: false }
   if (v?.tipo === 'persona') {
     const db = await supabaseServer()
     const { data } = await db.from('perfiles').select(CAMPOS).eq('id', v.id).maybeSingle()
-    if (data) return { ...(data as Perfil), real, viendoComo: true }
+    if (data) return { ...(data as Perfil), real, viendoComo: true, modoEstudiante: false }
   }
-  return { ...real, real, viendoComo: false }
+  return { ...real, real, viendoComo: false, modoEstudiante: false }
 })
 
 /** Para páginas: exige sesión y uno de los roles (según la vista activa). */
@@ -114,7 +117,9 @@ export async function exigir(roles?: Rol[]): Promise<PerfilEfectivo> {
 export async function exigirAccion(roles?: Rol[]): Promise<Perfil> {
   const real = await miPerfilReal()
   if (!real) redirect('/login')
-  if (await vistaActiva()) throw new Error('VER_COMO_SOLO_LECTURA')
+  const v = await vistaActiva()
+  // En modo estudiante (su propia cuenta) se permiten las acciones de estudiante, que no piden rol.
+  if (v && !(v.tipo === 'yo' && !roles)) throw new Error('VER_COMO_SOLO_LECTURA')
   if (roles && !puedeVer(real.rol, roles)) throw new Error('SIN_PERMISO')
   return real
 }

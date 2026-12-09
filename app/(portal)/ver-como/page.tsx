@@ -52,6 +52,12 @@ export default async function VerComo({ searchParams }: { searchParams: Promise<
       <div className="grid2" style={{ alignItems: 'start' }}>
         <div className="box">
           <div className="bh"><h3>Como estudiante</h3></div>
+          <form action={verComo} className="li" style={{ border: '1px solid var(--line)', borderRadius: 10, padding: 12, marginBottom: 12 }}>
+            <input type="hidden" name="yo" value="estudiante" />
+            <span className="av-s">{iniciales(real.nombre || real.email || '?')}</span>
+            <div className="t"><b>Yo como estudiante</b><span>Usa tu propia cuenta: inscríbete, paga y toma clases para probar todo.</span></div>
+            <button className="btn btn-green btn-sm">Entrar</button>
+          </form>
           <form className="row" style={{ marginBottom: 8 }}>
             <input name="q" className="inp" defaultValue={q} placeholder="Buscar por nombre o correo" aria-label="Buscar estudiante" style={{ flex: 1 }} />
             <button className="btn btn-out btn-sm">Buscar</button>

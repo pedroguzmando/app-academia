@@ -12,6 +12,12 @@ export async function verComo(fd: FormData) {
   const persona = String(fd.get('persona') || '')
   const store = await cookies()
   const opts = { path: '/', httpOnly: true, sameSite: 'lax' as const, secure: process.env.NODE_ENV === 'production', maxAge: 60 * 60 * 4 }
+  if (fd.get('yo') === 'estudiante') {
+    // Su propia cuenta como estudiante: no es solo lectura, así que no se marca pg_vista.
+    store.set(COOKIE_VISTA, 'yo:estudiante', opts)
+    store.delete('pg_vista')
+    redirect('/estudiante')
+  }
   if (persona && /^[0-9a-f-]{36}$/i.test(persona)) {
     const db = await supabaseServer()
     const { data } = await db.from('perfiles').select('rol').eq('id', persona).maybeSingle()

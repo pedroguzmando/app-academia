@@ -28,7 +28,14 @@ export default async function PortalLayout({ children }: { children: React.React
   }
   // Dirección siempre tiene a mano «Ver como», incluso mientras está viendo como otra persona.
   if (yo.real.rol === 'direccion') grupos.push({ grupo: 'Dirección', items: [{ href: '/ver-como', label: 'Ver como…', icon: 'eye', corto: 'Ver como' }] })
-  const banner = yo.viendoComo ? (
+  const banner = yo.modoEstudiante ? (
+    <div className="vista" role="status">
+      <span><b>Estás en modo estudiante con tu propia cuenta.</b> Aquí sí se guarda lo que hagas: inscripciones, pagos y progreso.</span>
+      <span className="row">
+        <form action={salirVista}><button className="btn btn-sm btn-green">Volver al panel</button></form>
+      </span>
+    </div>
+  ) : yo.viendoComo ? (
     <div className="vista" role="status">
       <span><b>Estás viendo como {yo.id === yo.real.id ? ROLES[yo.rol] : `${yo.nombre} (${ROLES[yo.rol]})`}.</b> Solo lectura: nada se guarda en esta vista.</span>
       <span className="row">
