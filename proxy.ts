@@ -33,6 +33,16 @@ export async function proxy(request: NextRequest) {
     if (path !== '/') login.searchParams.set('next', path + request.nextUrl.search)
     return NextResponse.redirect(login)
   }
+  // Ya tiene sesión y vuelve al login (por ejemplo con el botón Atrás): lo mandamos a su portada.
+  // Se deja pasar /login?error=… para poder mostrar avisos (cuenta sin perfil, enlace vencido).
+  const pantallaDeAcceso = path === '/login' || path === '/registro' || path === '/recuperar'
+  if (data?.claims && pantallaDeAcceso && !request.nextUrl.searchParams.has('error')) {
+    const destino = request.nextUrl.searchParams.get('next')
+    const seguro = destino && destino.startsWith('/') && !destino.startsWith('//') && !destino.startsWith('/login') ? destino : '/'
+    return NextResponse.redirect(new URL(seguro, request.url))
+  }
+  // Que el navegador no guarde estas pantallas: así Atrás vuelve a preguntar al servidor.
+  if (pantallaDeAcceso) response.headers.set('Cache-Control', 'no-store, max-age=0')
   return response
 }
 
