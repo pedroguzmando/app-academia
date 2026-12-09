@@ -214,7 +214,8 @@ button{font:inherit}
 .lcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
 .lcard b{color:var(--ink)}
 .lcard small{color:var(--muted)}
-.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
 .tabs a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;color:#4F5B6B;font-weight:700;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .tabs a.on{color:#0F5C37;border-bottom-color:var(--green)}
 .bar{height:8px;border-radius:8px;background:var(--grey-2);overflow:hidden}
