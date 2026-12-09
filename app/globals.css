@@ -188,6 +188,18 @@ button{font:inherit}
 .kpi span{display:block;color:var(--muted);font-size:13.5px}
 .kpi b{display:block;font:800 28px var(--head);color:var(--ink);margin-top:4px}
 .kpi small{color:var(--green);font-weight:700;font-size:13px}
+/* Teléfono: tarjetas en 2 columnas, más compactas. Si son impares, la primera (la cifra principal) va a lo ancho. */
+@media (max-width:600px){
+  .kpis{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .kpi{padding:12px 13px;border-radius:12px;min-width:0}
+  .kpi span{font-size:12.5px;line-height:1.3}
+  .kpi b{font-size:22px;line-height:1.15;margin:4px 0 2px;overflow-wrap:anywhere}
+  .kpi small{font-size:12px;line-height:1.3;display:block}
+  .kpis>.kpi:first-child:nth-last-child(2n+1){grid-column:1/-1;display:grid;grid-template-columns:1fr auto;grid-template-areas:'t v' 's v';align-items:center;column-gap:12px}
+  .kpis>.kpi:first-child:nth-last-child(2n+1) span{grid-area:t}
+  .kpis>.kpi:first-child:nth-last-child(2n+1) b{grid-area:v;font-size:26px;margin:0}
+  .kpis>.kpi:first-child:nth-last-child(2n+1) small{grid-area:s}
+}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .stack{display:flex;flex-direction:column;gap:16px}
