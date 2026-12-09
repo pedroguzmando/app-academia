@@ -20,7 +20,7 @@ pnpm dev                     # http://localhost:9000
 ## Qué hay
 - **Panel (equipo)**: Resumen del día, Agenda, Leads, Comprobantes, Programas y cohortes, Estudiantes, Contabilidad, Comunicados, Marketing (Enlaces + Instagram), Usuarios y roles. Cada rol ve lo suyo; Dirección ve todo.
 - **Ver como (solo Dirección)**: menú lateral › *Ver como…*. Puedes ver la plataforma como un rol del equipo (Ventas, Contabilidad, Coordinación académica, Soporte), como un estudiante concreto o como un profesor. Aparece una franja amarilla arriba y es **solo lectura**: cualquier cambio se bloquea hasta que tocas «Volver a mi vista».
-- **Cuenta**: entrar con contraseña o con enlace por correo, registro, y recuperar contraseña (`/recuperar` › correo › `/nueva-clave`).
+- **Cuenta**: el acceso vive en la página de Guzmán Academy del sitio (`pedroguzman.do/guzman-academy`): entrar con contraseña o con enlace por correo, crear cuenta y recuperar la contraseña. Esos formularios llegan a `app/auth/entrar`, `auth/registro`, `auth/recuperar` y `auth/enlace`, que solo aceptan envíos desde el sitio de Pedro. `/login`, `/registro` y `/recuperar` de la app solo redirigen allí. El correo de recuperación lleva a `/nueva-clave` en la app.
 - **Estudiante**: registro, inscripción, comprobante de pago (sube directo a Storage privado), lecciones con avance, clases, comunicados y certificados.
 - **Profesor**: sus cohortes, estudiantes y próximas clases.
 
@@ -31,7 +31,7 @@ pnpm dev                     # http://localhost:9000
    (con `/**` al final, porque los enlaces de los correos llevan a dónde volver, por ejemplo `/auth/callback?next=/nueva-clave`).
    Correos en español: Authentication › Emails › Templates, con los archivos de `supabase/correos` (ver su LEEME.md).
 4. Copia la URL y la *publishable key* a `.env.local` (y a Vercel). Pon las mismas dos en el proyecto del sitio.
-5. Regístrate en `/registro` y hazte Dirección:
+5. Crea tu cuenta en la página de Guzmán Academy del sitio (o en Supabase › Authentication) y hazte Dirección:
    ```sql
    update public.perfiles set rol = 'direccion' where email = 'TU-CORREO';
    ```

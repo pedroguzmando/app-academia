@@ -1,9 +1,11 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { urlPropia } from '@/lib/url'
 import { supabaseServer } from '@/lib/supabase/server'
+import { academia } from '@/lib/sitio'
+import { WEB_URL } from '@/lib/formato'
 
-export async function POST(req: NextRequest) {
+/** Cerrar sesión y volver a la página de Guzmán Academy (donde está el login). */
+export async function POST(_req: NextRequest) {
   const supabase = await supabaseServer()
   await supabase.auth.signOut()
-  return NextResponse.redirect(urlPropia(req, '/login'), 303)
+  return NextResponse.redirect(academia(WEB_URL, { ok: 'salir' }), 303)
 }

@@ -1,12 +1,8 @@
-import { RegistroForm } from '../login/Forms'
-import { AuthShell } from '@/components/AuthShell'
+import { redirect } from 'next/navigation'
+import { academia } from '@/lib/sitio'
+import { WEB_URL } from '@/lib/formato'
 
-export const metadata = { title: 'Crear cuenta' }
-
+/** Crear cuenta ahora se hace en pedroguzman.do/guzman-academy. */
 export default function Registro() {
-  return (
-    <AuthShell titulo="Crea tu cuenta" sub="Para inscribirte en un programa y seguir tus clases.">
-      <RegistroForm />
-    </AuthShell>
-  )
+  redirect(academia(WEB_URL, { modo: 'crear' }).toString())
 }

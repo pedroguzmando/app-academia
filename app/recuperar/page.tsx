@@ -1,12 +1,8 @@
-import { RecuperarForm } from '../login/Forms'
-import { AuthShell } from '@/components/AuthShell'
+import { redirect } from 'next/navigation'
+import { academia } from '@/lib/sitio'
+import { WEB_URL } from '@/lib/formato'
 
-export const metadata = { title: 'Recuperar contraseña' }
-
+/** Recuperar la contraseña ahora se hace en pedroguzman.do/guzman-academy. */
 export default function Recuperar() {
-  return (
-    <AuthShell titulo="¿Olvidaste tu contraseña?" sub="Escribe tu correo y te enviamos un enlace para crear una nueva.">
-      <RecuperarForm />
-    </AuthShell>
-  )
+  redirect(academia(WEB_URL, { modo: 'recuperar' }).toString())
 }
