@@ -37,8 +37,13 @@ export async function entrar(_p: EstadoAuth, fd: FormData): Promise<EstadoAuth> 
   if (!email || !password) return { error: 'Escribe tu correo y tu contraseña.' }
   const supabase = await supabaseServer()
   const { error } = await supabase.auth.signInWithPassword({ email, password })
-  if (error) return { error: error.message.includes('confirm') ? 'Confirma tu correo antes de entrar. Revisa tu bandeja.' : 'Correo o contraseña incorrectos.' }
-  redirect(destinoSeguro(fd.get('next')))
+  if (error) {
+    if (error.code === 'email_not_confirmed' || error.message.includes('confirm')) return { error: 'Confirma tu correo antes de entrar. Revisa tu bandeja.' }
+    if (error.code === 'invalid_credentials' || error.message.includes('Invalid login')) return { error: 'Correo o contraseña incorrectos.' }
+    return { error: `No pudimos iniciar tu sesión (${error.message}).` }
+  }
+  const destino = destinoSeguro(fd.get('next'))
+  redirect(destino === '/login' ? '/' : destino)
 }
 
 export async function enlaceMagico(_p: EstadoAuth, fd: FormData): Promise<EstadoAuth> {
