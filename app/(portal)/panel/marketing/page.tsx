@@ -126,7 +126,7 @@ async function Instagram({ estado }: { estado?: string }) {
   const lista = todos.filter((p) => p.estado === e)
   return (
     <>
-      <p className="alert warn" style={{ marginTop: 0 }}>Calendario y aprobación funcionan ya. La publicación automática en Instagram llega cuando conectemos la cuenta de Pedro con Meta; mientras tanto, «Marcar publicado» lleva el control.</p>
+      <p className="alert ok" style={{ marginTop: 0 }}>Organiza tus publicaciones en el calendario y apruébalas antes de que salgan. Cuando publiques un post en Instagram, toca «Marcar publicado» para llevar el registro. Pronto podrán publicarse solas en tu cuenta, a la hora que programes.</p>
       <div className="split s340" style={{ marginTop: 14 }}>
         <div>
           <nav className="tabs">
